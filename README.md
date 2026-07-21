@@ -27,10 +27,11 @@
 
 ## TL;DR
 
-Mosaic addresses two distinct failure modes of spectral degradation in ML-based weather prediction:
+Mosaic addresses three distinct failure modes of spectral degradation in ML-based weather prediction:
 
-1. **Spectral damping** caused by deterministic training against ensemble means. Mosaic addresses this with learned functional perturbations that produce ensemble members preserving realistic spectral variability.
-2. **High-frequency aliasing** caused by compressive encoding onto a coarse latent grid. Mosaic operates at native resolution via block-sparse attention before any coarsening, eliminating the compress-first bottleneck.
+1. **Spectral damping** (statistical) caused by deterministic training against ensemble means. Mosaic addresses this with learned functional perturbations that produce ensemble members preserving realistic spectral variability.
+2. **High-frequency aliasing** (architectural) caused by compressive encoding onto a coarse latent grid. Mosaic operates at native resolution via block-sparse attention before any coarsening, eliminating the compress-first bottleneck.
+3. **Residual high-frequency leakage** (parametric) caused by predicting tendencies (next state = previous state + predicted residual), which carries high-frequency errors through autoregressive rollouts. Mosaic predicts the next state directly.
 
 The block-sparse attention captures long-range dependencies at **linear** cost by sharing keys and values across spatially adjacent queries arranged on the HEALPix mesh. Each query block jointly selects which key blocks to attend to.
 
@@ -87,6 +88,15 @@ And a case study of **Hurricane Ian (2022)** — Mosaic's ensemble correctly bra
 ![Hurricane Ian ensemble tracks](figures_weather/hurricane_tracking.jpg)
 
 See the paper for full benchmark tables, CRPS curves, and spread-to-skill ratios.
+
+## Training
+
+Both variants are trained with PyTorch's native `torch.optim.Muon` applied to
+every parameter in the model — every `nn.Linear` is bias-free and every
+`RMSNorm` non-affine, so there are no 1D parameters that would need a separate
+AdamW optimizer. See [`TRAINING.md`](TRAINING.md) for the full per-stage
+optimizer configuration, training pipeline for each variant, and real train/val
+loss curves.
 
 ## Hardware Requirements
 

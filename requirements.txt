@@ -1,4 +1,4 @@
-torch>=2.0
+torch>=2.0  # train.py needs torch>=2.9 for the native torch.optim.Muon
 einops>=0.6
 healpy>=1.16
 scikit-learn>=1.0
