@@ -231,13 +231,13 @@ Mosaic operates at 1.5° (~166 km), which cannot resolve mesoscale phenomena suc
 
 |         |   |
 |---------|---|
-| License | [`cc-by-nc-4.0`](https://creativecommons.org/licenses/by-nc/4.0/) |
+| License | [`apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) |
 | Library | `pytorch` |
 | Tags    | `weather` · `weather-forecasting` · `climate` · `atmospheric-science` · `sparse-attention` · `transformer` · `probabilistic-forecasting` |
 
 ## License
 
-Released under [CC-BY-NC-4.0](https://creativecommons.org/licenses/by-nc/4.0/). Free for non-commercial research and educational use with attribution; commercial use requires a separate license. Underlying training data (ERA5, HRES) is subject to its own licensing terms set by ECMWF.
+Released under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Free to use, modify, and redistribute — including for commercial purposes — provided the copyright and license notice are retained. Underlying training data (ERA5, HRES) is subject to its own licensing terms set by ECMWF.
 
 ## Acknowledgements
 
